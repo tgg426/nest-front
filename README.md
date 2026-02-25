@@ -1,5 +1,83 @@
-# Vue 3 + TypeScript + Vite
+## 项目简介
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+本项目是一个 **AI 医疗问答 RAG（检索增强生成）前端Web应用**，提供对话式问答体验。  
+用户可以登录/注册账号，上传知识库文件和图片，通过与大模型对话获取医疗相关回答，并支持基于知识库的检索问答。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## 技术栈
+
+- **框架**: Vue 3 + TypeScript
+- **构建工具**: Vite
+- **路由管理**: Vue Router 4
+- **状态管理**: Pinia
+- **UI 组件库**: Element Plus
+- **HTTP 请求**: Axios、原生 `fetch`
+- **Markdown 渲染**: marked
+
+## 功能概述
+
+- **用户认证**
+  - 用户注册（手机号 + 密码 + 确认密码）
+  - 用户登录 / 退出登录
+  - 登录状态本地持久化
+
+- **对话与大模型交互**
+  - 发起与大模型的对话
+  - 模型回答的 **流式输出** 展示
+  - 支持终止模型输出
+  - 按会话维度管理历史对话列表、单个会话消息列表
+
+- **知识库与文件管理**
+  - 上传知识库文件（PDF / DOCX）
+  - 查看知识库文件列表
+  - 删除指定知识库文件
+  - 对话时附带文档，让模型基于文档或知识库进行回答
+
+- **图片上传**
+  - 支持图片上传
+  - 支持删除已上传图片
+
+- **错误与权限处理**
+  - 统一的接口错误提示（如 400 / 401 / 422 / 5xx）
+  - 未登录或 token 失效时，自动弹出登录框并清理会话数据
+
+## 本地开发与启动
+
+### 1. 安装依赖
+
+使用 npm（推荐）：
+
+```bash
+npm install
+```
+
+如果你使用 pnpm 或 yarn，也可以：
+
+```bash
+pnpm install
+# 或
+yarn install
+```
+
+### 2. 启动开发环境
+
+```bash
+npm run dev
+```
+
+默认会在本地启动一个 Vite 开发服务器
+（通常为 `http://localhost:5173`，以终端输出为准）。
+
+### 3. 构建生产包
+
+```bash
+npm run build
+```
+
+### 4. 预览打包结果
+
+```bash
+npm run preview
+```
+
+该命令会使用 Vite 内置的预览服务器，模拟生产环境运行已构建的前端资源。
+
